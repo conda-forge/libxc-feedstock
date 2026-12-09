@@ -1,5 +1,5 @@
 {% set name = "libxc" %}
-{% set version = "7.1.2" %}
+{% set version = "7.2.0" %}
 {% set cuda_compiler_version = cuda_compiler_version or "None" %}
 {% set proc_type = "cuda_" if cuda_compiler_version != "None" else "cpu_" %}
 
@@ -9,16 +9,15 @@ package:
 
 source:
   url: https://gitlab.com/libxc/libxc/-/archive/{{ version }}/libxc-{{ version }}.tar.bz2
-  patches:
-    # 001, 0002 & 0004 are merged, so can remove with next release.
-    - 0001-disable-longest-4th-deriv-offenders-and-rework-deriv-712.patch
-    - 0002-treat-pylibxc-as-independent-project-712.patch
+  # patches:
+    # incorporated into v7.2.0 - 0001-disable-longest-4th-deriv-offenders-and-rework-deriv-712.patch
+    # incorporated into v7.2.0 - 0002-treat-pylibxc-as-independent-project-712.patch
     # incorporated into v7.0.0 - 0003-cmake-cuda.patch
-    - 0004-windows-interface-include-fix-712.patch
-  sha256: 3915fac94416e4c415534223ea492ad2663f928acf27e98662c861b094a6c306
+    # incorporated into v7.2.0 - 0004-windows-interface-include-fix-712.patch
+  sha256: 74619449a32a05bfd9e304da56e5132ab4227a1be77e282482ce6d0522ef30fa
 
 build:
-  number: 2
+  number: 0
   skip: true  # [not linux and cuda_compiler_version != "None"]
 
 requirements:
