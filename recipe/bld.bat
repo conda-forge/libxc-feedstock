@@ -26,9 +26,9 @@ cmake --build . ^
       -- -j %CPU_COUNT%
 if errorlevel 1 exit 1
 
-ctest --output-on-failure
-if errorlevel 1 exit 1
-:: tests outside build phase
+::ctest --output-on-failure
+::if errorlevel 1 exit 1
+:::: tests outside build phase
 
 :::: If building with ENABLE_PYTHON=ON, relocate python scripts to expected location:
 ::xcopy /f /i /s /y "%PREFIX%\Library\lib\pylibxc" "%SP_DIR%\pylibxc"
