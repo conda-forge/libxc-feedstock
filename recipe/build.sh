@@ -36,6 +36,11 @@ if [ "$(uname)" == "Linux" ]; then
     ENABLE_FORTRAN=ON
 fi
 
+# GCC's pre-RA scheduler (on by default for aarch64, off for x86) runs for hours
+# on libxc's huge straight-line maple2c kernels at MAXORDER=4 and eventually OOMs.
+if [[ "$target_platform" == "linux-aarch64" ]]; then
+  CFLAGS="${CFLAGS} -fno-schedule-insns"
+fi
 
 # disable -fno-plt due to https://bugs.llvm.org/show_bug.cgi?id=51863 due to some GCC bug
 if [[ "$target_platform" == "linux-ppc64le" ]]; then
