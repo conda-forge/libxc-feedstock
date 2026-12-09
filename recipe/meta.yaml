@@ -17,7 +17,7 @@ source:
   sha256: 74619449a32a05bfd9e304da56e5132ab4227a1be77e282482ce6d0522ef30fa
 
 build:
-  number: 0
+  number: 1
   skip: true  # [not linux and cuda_compiler_version != "None"]
 
 requirements:
@@ -42,9 +42,7 @@ outputs:
       string: {{ proc_type }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}
       ignore_run_exports_from:
         # `libxc` is C only. So ignore cxx-only run-exports
-        - {{ compiler("cxx") }}      # [(cuda_compiler_version != "None") and ((cuda_compiler_version or "").startswith("12"))]
-        # Ignore `cudatoolkit` dependency in CUDA 11 builds
-        - {{ compiler("cuda") }}     # [(cuda_compiler_version or "").startswith("11")]
+        - {{ compiler("cxx") }}      # [cuda_compiler_version != "None"]
       run_exports:
         - {{ pin_subpackage('libxc-c', max_pin='x') }} {{ proc_type }}*
     requirements:
@@ -56,11 +54,8 @@ outputs:
         - cmake
         - ninja
         - perl
-      host:
-        - cuda-version ={{ cuda_compiler_version }}          # [(cuda_compiler_version or "").startswith("11")]
       run:
         - __cuda                                             # [cuda_compiler_version != "None"]
-        - {{ pin_compatible("cuda-version", max_pin="x") }}  # [(cuda_compiler_version or "").startswith("11")]
     files:
       - bin/xc-info                      # [unix]
       - include/*.h                      # [unix]
@@ -111,8 +106,6 @@ outputs:
       ignore_run_exports_from:
         # `libxc` is C only. So ignore cxx-only run-exports
         - {{ compiler("cxx") }}      # [cuda_compiler_version != "None"]
-        # Ignore `cudatoolkit` dependency in CUDA 11 builds
-        - {{ compiler("cuda") }}     # [(cuda_compiler_version or "").startswith("11")]
       run_exports:
         - {{ pin_subpackage('libxc', max_pin='x') }} {{ proc_type }}*
     requirements:
@@ -124,11 +117,9 @@ outputs:
         - {{ compiler("fortran") }}
       host:
         - {{ pin_subpackage('libxc-c', exact=True) }}
-        - cuda-version ={{ cuda_compiler_version }}          # [(cuda_compiler_version or "").startswith("11")]
       run:
         - __cuda                                             # [cuda_compiler_version != "None"]
         - {{ pin_subpackage('libxc-c', exact=True) }}
-        - {{ pin_compatible("cuda-version", max_pin="x") }}  # [(cuda_compiler_version or "").startswith("11")]
     files:
       - include/*.mod                          # [unix]
       - lib/libxcf*{{ SHLIB_EXT }}*            # [unix]
@@ -194,7 +185,7 @@ about:
   license: MPL-2.0
   license_url: https://opensource.org/licenses/MPL-2.0
   license_file: COPYING
-  license_family: Other
+  license_family: MOZILLA
   summary: M.A.L. Marques's exchange-correlation functionals for density-functional theory
 
 extra:
