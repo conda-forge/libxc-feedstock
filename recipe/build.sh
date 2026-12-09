@@ -86,7 +86,7 @@ else
     -DMAXORDER=${DERIV}
 fi
 
-ninja -j1 build/CMakeFiles/xc.dir/src/gga_c_pbe_erf_gws.c.o build/CMakeFiles/xc.dir/src/lda_xc_ksdt.c.o
+cmake --build -j1 build/CMakeFiles/xc.dir/src/gga_c_pbe_erf_gws.c.o build/CMakeFiles/xc.dir/src/lda_xc_ksdt.c.o
 cmake --build build --target install
 
 # If building with ENABLE_PYTHON=ON, relocate python scripts to expected location:
