@@ -18,9 +18,12 @@ if [[ ! -z "${cuda_compiler_version+x}" && "${cuda_compiler_version}" != "None" 
     NVCFLAGS+=" -O3 -std=c++17 --compress-mode=size --compiler-options ${CXXFLAGS// /,}"
     ENABLE_CUDA=ON
     DERIV=4
+    if [[ "$target_platform" == "linux-aarch64" && "${cuda_compiler_version}" == "12.9" ]]; then
+        DERIV=3
+    fi
 elif [[ "$target_platform" == "linux-aarch64" ]]; then
     ENABLE_CUDA=OFF
-    DERIV=3
+    DERIV=4
 else
     ENABLE_CUDA=OFF
     DERIV=4
@@ -83,6 +86,7 @@ else
     -DMAXORDER=${DERIV}
 fi
 
+ninja -j1 build/CMakeFiles/xc.dir/src/gga_c_pbe_erf_gws.c.o build/CMakeFiles/xc.dir/src/lda_xc_ksdt.c.o
 cmake --build build --target install
 
 # If building with ENABLE_PYTHON=ON, relocate python scripts to expected location:
