@@ -1,5 +1,5 @@
 {% set name = "libxc" %}
-{% set version = "7.2.0" %}
+{% set version = "7.2.1" %}
 {% set cuda_compiler_version = cuda_compiler_version or "None" %}
 {% set proc_type = "cuda_" if cuda_compiler_version != "None" else "cpu_" %}
 
@@ -14,7 +14,7 @@ source:
     # incorporated into v7.2.0 - 0002-treat-pylibxc-as-independent-project-712.patch
     # incorporated into v7.0.0 - 0003-cmake-cuda.patch
     # incorporated into v7.2.0 - 0004-windows-interface-include-fix-712.patch
-  sha256: 74619449a32a05bfd9e304da56e5132ab4227a1be77e282482ce6d0522ef30fa
+  sha256: fc85672f1bc617152075732e64590fc5120526d726a4aa9b6b8489a341783455
 
 build:
   number: 0
