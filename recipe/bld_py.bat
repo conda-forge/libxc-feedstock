@@ -1,6 +1,6 @@
-set SITEP="Lib\site-packages"
+set "SITEP=Lib\site-packages"
 IF "%PY_VER%"=="3.15" (
-  set SITEP="lib\python\site-packages"
+  set "SITEP=lib\python\site-packages"
 )
 
 cmake %CMAKE_ARGS% ^
