@@ -17,7 +17,7 @@ source:
   sha256: fc85672f1bc617152075732e64590fc5120526d726a4aa9b6b8489a341783455
 
 build:
-  number: 0
+  number: 1
   skip: true  # [not linux and cuda_compiler_version != "None"]
 
 requirements:
