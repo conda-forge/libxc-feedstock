@@ -15,7 +15,7 @@ test: native_and_emulated
 workflow_settings:
   free_disk_space: quick
   store_build_artifacts:
-  - platform:
-    - linux_64
-    - win_64
-    value: false
+    - platform:
+        - linux_64
+        - win_64
+      value: false
